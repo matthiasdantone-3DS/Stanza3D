@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Stanza3D - Progetta la tua stanza in 3D</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <h1>Stanza3D</h1>
+    <div class="topbar-actions">
+      <button id="btn-view-2d" class="active">Pianta 2D</button>
+      <button id="btn-view-3d">Vista 3D</button>
+      <button id="btn-save">Salva</button>
+      <button id="btn-new">Nuovo</button>
+      <button id="btn-auth">Account</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <aside class="sidebar" id="sidebar">
+      <section class="panel">
+        <h2>Stanza</h2>
+        <label>Larghezza (m) <input type="number" id="room-w" min="0.5" step="0.1" value="4"></label>
+        <label>Profondita (m) <input type="number" id="room-d" min="0.5" step="0.1" value="3"></label>
+        <button id="btn-apply-room">Applica rettangolo</button>
+        <p class="hint">Oppure trascina i vertici sulla pianta.</p>
+        <p>Area: <strong id="room-area">0</strong> m2</p>
+      </section>
+
+      <section class="panel">
+        <h2>Porte e finestre</h2>
+        <button id="btn-add-door">Aggiungi porta</button>
+        <button id="btn-add-window">Aggiungi finestra</button>
+        <p class="hint">Clicca su una parete per posizionarla.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Aggiungi mobile</h2>
+        <select id="furn-type">
+          <option value="custom">Personalizzato</option>
+          <option value="bed">Letto</option>
+          <option value="sofa">Divano</option>
+          <option value="table">Tavolo</option>
+          <option value="chair">Sedia</option>
+          <option value="wardrobe">Armadio</option>
+          <option value="desk">Scrivania</option>
+        </select>
+        <label>Nome <input type="text" id="furn-name" value="Mobile"></label>
+        <label>Larghezza (cm) <input type="number" id="furn-w" min="1" step="1" value="100"></label>
+        <label>Profondita (cm) <input type="number" id="furn-d" min="1" step="1" value="60"></label>
+        <label>Altezza (cm) <input type="number" id="furn-h" min="1" step="1" value="80"></label>
+        <label>Colore <input type="color" id="furn-color" value="#8b5a2b"></label>
+        <button id="btn-add-furn">Aggiungi mobile</button>
+      </section>
+
+      <section class="panel">
+        <h2>Mobili presenti</h2>
+        <ul id="furn-list"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Avvisi</h2>
+        <div id="warnings"></div>
+      </section>
+    </aside>
+
+    <section class="canvas-wrap">
+      <div id="view-2d" class="view">
+        <canvas id="canvas2d"></canvas>
+        <p class="hint canvas-hint">Trascina i vertici per modificare la stanza. Trascina i mobili per spostarli. Ruota con la maniglia.</p>
+      </div>
+      <div id="view-3d" class="view hidden">
+        <div class="scene-3d" id="scene3d">
+          <div class="room-3d" id="room3d"></div>
+        </div>
+        <div class="controls-3d">
+          <label>Rotazione X <input type="range" id="rot-x" min="-60" max="60" value="30"></label>
+          <label>Rotazione Y <input type="range" id="rot-y" min="0" max="360" value="45"></label>
+          <label>Zoom <input type="range" id="zoom" min="0.5" max="2" step="0.1" value="1"></label>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal account -->
+<div id="auth-modal" class="modal hidden">
+  <div class="modal-box">
+    <h2 id="auth-title">Account</h2>
+    <div id="auth-form">
+      <label>Nome utente <input type="text" id="auth-user"></label>
+      <label>Password <input type="password" id="auth-pass"></label>
+      <div class="auth-buttons">
+        <button id="btn-login">Accedi</button>
+        <button id="btn-register">Registrati</button>
+        <button id="btn-logout" class="hidden">Esci</button>
+      </div>
+    </div>
+    <p id="auth-msg"></p>
+    <button id="btn-close-auth" class="close">Chiudi</button>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
